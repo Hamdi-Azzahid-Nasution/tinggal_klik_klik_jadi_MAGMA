@@ -1,1 +1,6 @@
-# tinggal_klik_klik_jadi_MAGMA
+judul aplikasi : 
+
+
+deskripsi aplikasi 
+
+tata cara penggunaan
