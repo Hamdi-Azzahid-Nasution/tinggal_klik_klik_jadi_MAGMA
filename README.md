@@ -18,3 +18,15 @@ Tata Cara Penggunaan :
 
 Dokumentasi source data dan tech stack yang digunakan :
 
+# catatan modul : analisis dampak sebaran abu ke bandara jatim 
+file utama : `script/analisis_dampak_bandara.py`
+## library yang perlu diinstal 
+``` bash pip install geopandas shapely ```
+sumber koordinat dan input : titik bandara, poligon & titik sumber abu vulkanik, konversi jarak
+
+cara membaca output : 
+* ident & iata_code : kode bandara 
+* name : nama bandara 
+* in_ash_polygon : true (koordinat bandara bersinggungan/berada di dalam poligon sebaran abu vulkanik)
+* distance_to_plume_km : jarak bandara dari polygon abu vulkanik
+* distance_to_source_km : jarak lurus bandara ke koordinat sumber abu vulkanik  
