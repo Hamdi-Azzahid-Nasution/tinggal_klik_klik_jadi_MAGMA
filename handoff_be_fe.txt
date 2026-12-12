@@ -1,0 +1,113 @@
+================================================================================
+CATATAN PENGEMBANGAN & HANDOFF BE/FE
+MODUL ANALISIS SPASIAL DAMPAK SEBARAN ABU KE BANDARA JAWA TIMUR
+(File sementara - dapat dihapus setelah integrasi pengembangan selesai)
+================================================================================
+
+1. RINGKASAN MODUL
+--------------------------------------------------------------------------------
+Skrip utama : script/analisis_dampak_bandara.py
+Fungsi      : Memetakan 12 bandara aktif di Jawa Timur terhadap batas wilayah
+              administratif serta menghitung status dampak dan jarak terhadap
+              poligon sebaran abu vulkanik maupun titik sumber erupsi.
+
+Input saat ini:
+- data/raw/bandara_jatim.json           -> Data 12 titik bandara Jatim (lon, lat)
+- data/raw/batas_wilayah_jatim.geojson  -> Poligon batas wilayah administratif Jatim
+- Poligon & koordinat sumber uji coba   -> Masih berupa dummy di blok __main__
+
+Output yang dihasilkan (otomatis masuk ke folder output/):
+- output/dampak_bandara.json            -> Data atribut & hasil analisis (untuk BE/FE UI)
+- output/dampak_bandara.geojson         -> Data spasial Point + atribut (untuk peta FE)
+- output/peta_dampak_bandara.html       -> Preview peta interaktif (OpenStreetMap + Folium)
+
+
+2. CARA MENJALANKAN SKRIP
+--------------------------------------------------------------------------------
+a. Install dependency Python:
+   pip install geopandas shapely folium
+
+b. Jalankan dari folder utama repository:
+   python script/analisis_dampak_bandara.py
+
+c. Hasil akan otomatis tersimpan/tertimpa di folder output/.
+
+
+3. PANDUAN UNTUK BACKEND (BE) - CARA PAKAI & STRUKTUR FUNGSI
+--------------------------------------------------------------------------------
+Skrip dapat di-import sebagai modul atau dijalankan sebagai pipeline batch.
+Fungsi inti di dalam script/analisis_dampak_bandara.py:
+
+- load_airports(json_path)
+  Membaca JSON bandara dan mengubah field "longitude" (X) dan "latitude" (Y)
+  menjadi GeoDataFrame ber-CRS EPSG:4326.
+
+- load_boundaries(geojson_path)
+  Membaca file GeoJSON batas wilayah Jatim dan memastikan CRS EPSG:4326.
+
+- analyze_ash_plume_impact(airports_gdf, ash_polygon_geojson, source_coord_lon_lat)
+  Menghitung:
+  * in_ash_polygon (bool)      : True jika titik bandara berada di dalam atau
+                                 bersinggungan (contains/intersects) dengan poligon abu.
+  * distance_to_plume_km (float): Jarak terdekat titik bandara ke tepi poligon abu (km).
+                                 Bernilai 0.0 jika in_ash_polygon == True.
+  * distance_to_source_km (float): Jarak lurus bandara ke koordinat titik sumber (km).
+  Catatan CRS: Perhitungan jarak menggunakan proyeksi EPSG:32749 (UTM Zone 49S)
+  dalam satuan meter lalu dibagi 1000 agar akurat dalam kilometer.
+
+- attach_region(airports_gdf, boundaries_gdf)
+  Melakukan spatial join (gpd.sjoin) untuk menempelkan atribut wilayah dari
+  GeoJSON batas wilayah ke tiap titik bandara.
+
+- save_impact_results(impact_gdf, json_out_path, geojson_out_path)
+  Mengekspor hasil ke output/dampak_bandara.json dan output/dampak_bandara.geojson.
+
+
+4. PANDUAN UNTUK FRONTEND (FE) - CARA BACA OUTPUT & RENDER PETA
+--------------------------------------------------------------------------------
+FE dapat memakai dua file output sesuai kebutuhan komponen:
+
+A. output/dampak_bandara.json (Untuk Tabel, Card Status, Filter, & Panel Info)
+   Format: Array of Objects (tanpa geometri).
+   Field utama yang perlu dibaca:
+   - "ident"                 : Kode ICAO/identitas bandara (contoh: "WARA", "WARR")
+   - "iata_code"             : Kode IATA bandara (contoh: "MLG", "SUB", atau null)
+   - "name"                  : Nama bandara (contoh: "Abdul Rachman Saleh Airport")
+   - "municipality"          : Kota/area bawaan data bandara
+   - "latitude" & "longitude": Koordinat titik bandara
+   - "in_ash_polygon"        : Boolean (true = terdampak/masuk poligon abu, false = aman/di luar)
+   - "distance_to_plume_km"  : Angka jarak ke poligon abu dalam km (0.0 jika terdampak)
+   - "distance_to_source_km" : Angka jarak ke titik sumber erupsi dalam km
+   - "NAME_1", "NAME_2", "TYPE_2" : Nama provinsi & kabupaten/kota hasil spatial join GeoJSON
+
+B. output/dampak_bandara.geojson (Untuk Layer Peta Interaktif / Leaflet / MapLibre)
+   Format: GeoJSON FeatureCollection (CRS EPSG:4326, koordinat [longitude, latitude]).
+   - Setiap bandara adalah satu Feature dengan "geometry.type": "Point".
+   - Semua field pada poin A tersimpan di dalam objek "properties".
+   - Rekomendasi styling marker di FE (mengacu pada preview peta_dampak_bandara.html):
+     * in_ash_polygon == true  -> Marker merah / status Waspada-Terdampak
+     * in_ash_polygon == false -> Marker biru / status Normal-Di Luar Poligon
+   - Gunakan basemap tanpa API key terkunci (misalnya OpenStreetMap) agar tidak
+     muncul watermark API key seperti pada CARTO.
+
+
+5. RENCANA PENGEMBANGAN BERIKUTNYA (NEXT STEPS)
+--------------------------------------------------------------------------------
+1. Integrasi Data MAGMA Asli:
+   - Mengganti variabel dummy (sample_plume & source_coord_lon_lat) dengan input
+     dinamis dari endpoint publik MAGMA (misalnya geohazard/my-location untuk
+     cek status/remark gunung api di koordinat tertentu, atau data koordinat
+     gunung api aktif di Jatim + poligon/sektor sebaran abu).
+   - Catatan API MAGMA publik tanpa login:
+     * GET https://vsi.esdm.go.id/data/api/public/geohazard/my-location?lat=...&lng=...
+       (mengembalikan provinsi, kab_kota, volcano.namobj, volcano.remark, volcano_advisory).
+
+2. Penyederhanaan Schema Output:
+   - Memfilter kolom bawaan GeoJSON yang tidak terpakai (seperti ID_0, HASC_2, dll.)
+     agar payload JSON ke FE lebih ramping dan hanya menyisakan NAME_1, NAME_2, TYPE_2.
+
+3. Otomatisasi Pipeline / Endpoint API:
+   - Membungkus fungsi analyze_ash_plume_impact() ke endpoint REST API (FastAPI/Flask
+     atau service BE) agar FE bisa langsung memanggil data terbaru tanpa menjalankan
+     skrip CLI secara manual.
+================================================================================

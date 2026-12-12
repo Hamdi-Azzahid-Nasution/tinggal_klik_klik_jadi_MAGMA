@@ -1,0 +1,110 @@
+[
+  {
+    "ident": "ID-0237",
+    "iata_code": null,
+    "name": "Grati Airport",
+    "type": "small_airport",
+    "municipality": "Lekok, Pasuruan",
+    "latitude": -7.67253,
+    "longitude": 113.03682
+  },
+  {
+    "ident": "ID-0277",
+    "iata_code": "DHX",
+    "name": "Dhoho International Airport",
+    "type": "medium_airport",
+    "municipality": "Kediri",
+    "latitude": -7.749527,
+    "longitude": 111.946831
+  },
+  {
+    "ident": "ID-0317",
+    "iata_code": null,
+    "name": "Jati Papak Airstrip",
+    "type": "small_airport",
+    "municipality": "Tegaldlimo, Banyuwangi",
+    "latitude": -8.54091,
+    "longitude": 114.3755
+  },
+  {
+    "ident": "ID-MSI",
+    "iata_code": "MSI",
+    "name": "Masalembo Airport",
+    "type": "small_airport",
+    "municipality": "Masalembo Island",
+    "latitude": -5.583330154418945,
+    "longitude": 114.43299865722656
+  },
+  {
+    "ident": "WADY",
+    "iata_code": "BWX",
+    "name": "Banyuwangi Airport",
+    "type": "small_airport",
+    "municipality": "Rogojampi, Banyuwangi",
+    "latitude": -8.31015,
+    "longitude": 114.3401
+  },
+  {
+    "ident": "WARA",
+    "iata_code": "MLG",
+    "name": "Abdul Rachman Saleh Airport",
+    "type": "medium_airport",
+    "municipality": "Malang",
+    "latitude": -7.929099,
+    "longitude": 112.714233
+  },
+  {
+    "ident": "WARE",
+    "iata_code": "JBB",
+    "name": "Notohadinegoro Airport",
+    "type": "small_airport",
+    "municipality": "Jember",
+    "latitude": -8.242494,
+    "longitude": 113.693476
+  },
+  {
+    "ident": "WARI",
+    "iata_code": null,
+    "name": "Iswahjudi Air Base",
+    "type": "small_airport",
+    "municipality": "Magetan",
+    "latitude": -7.61577,
+    "longitude": 111.433998
+  },
+  {
+    "ident": "WARP",
+    "iata_code": null,
+    "name": "Pagerungan Airport",
+    "type": "small_airport",
+    "municipality": "Sapeken",
+    "latitude": -6.956515,
+    "longitude": 115.931107
+  },
+  {
+    "ident": "WARR",
+    "iata_code": "SUB",
+    "name": "Juanda International Airport",
+    "type": "large_airport",
+    "municipality": "Surabaya",
+    "latitude": -7.37983,
+    "longitude": 112.787003
+  },
+  {
+    "ident": "WART",
+    "iata_code": "SUP",
+    "name": "Trunojoyo Airport",
+    "type": "small_airport",
+    "municipality": "Sumenep",
+    "latitude": -7.022391,
+    "longitude": 113.887699
+  },
+  {
+    "ident": "WARW",
+    "iata_code": "BXW",
+    "name": "Harun Thohir Airport",
+    "type": "small_airport",
+    "municipality": "Bawean",
+    "latitude": -5.723628,
+    "longitude": 112.678889
+  }
+]
