@@ -25,3 +25,24 @@ output/temp_*
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python cache & environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Data mentah besar & cache unduhan lokal
+data/raw/batas_kecamatan_jatim.geojson
+data/raw/cache_kec_jatim/
+data/raw/map_index.json
+
+# Folder sampel / eksperimen lokal
+sampel/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

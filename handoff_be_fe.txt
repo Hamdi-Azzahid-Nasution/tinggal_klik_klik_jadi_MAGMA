@@ -1,113 +1,73 @@
-================================================================================
-CATATAN PENGEMBANGAN & HANDOFF BE/FE
-MODUL ANALISIS SPASIAL DAMPAK SEBARAN ABU KE BANDARA JAWA TIMUR
-(File sementara - dapat dihapus setelah integrasi pengembangan selesai)
-================================================================================
+====================================================================
+HANDOFF INTEGRASI MODUL GIS / SPASIAL -> BACKEND (BE) & FRONTEND (FE)
+Project: tinggal_klik_klik_jadi_MAGMA (Analisis Dampak Abu Vulkanik Jatim)
+====================================================================
 
-1. RINGKASAN MODUL
---------------------------------------------------------------------------------
-Skrip utama : script/analisis_dampak_bandara.py
-Fungsi      : Memetakan 12 bandara aktif di Jawa Timur terhadap batas wilayah
-              administratif serta menghitung status dampak dan jarak terhadap
-              poligon sebaran abu vulkanik maupun titik sumber erupsi.
+1. PEMBAGIAN PERAN (GIS vs BE vs FE)
+- Backend (BE):
+  * Mengambil data histori/aktivitas erupsi & membentuk poligon sebaran abu (GeoJSON Polygon / MultiPolygon, CRS EPSG:4326 [lon, lat]).
+  * Memanggil fungsi GIS untuk menghitung dampak spasial terhadap bandara dan kecamatan.
+- GIS / Spasial:
+  * Validasi & perbaikan geometri poligon abu dari BE.
+  * Overlay spasial terhadap titik 12 bandara di Jawa Timur (status terdampak, jarak ke plume, jarak ke sumber erupsi, wilayah administratif).
+  * Overlay spasial terhadap batas kecamatan Jawa Timur (daftar kecamatan terdampak, luas wilayah, luas terdampak, dan rasio terdampak %).
+- Frontend (FE):
+  * Menampilkan peta interaktif (GeoJSON poligon abu, titik bandara, dan kecamatan terdampak) serta ringkasan tabel/kartu dari JSON output.
 
-Input saat ini:
-- data/raw/bandara_jatim.json           -> Data 12 titik bandara Jatim (lon, lat)
-- data/raw/batas_wilayah_jatim.geojson  -> Poligon batas wilayah administratif Jatim
-- Poligon & koordinat sumber uji coba   -> Masih berupa dummy di blok __main__
+2. STRUKTUR FILE INTI GIS
+- script/analisis_dampak_bandara.py  -> Modul utama GIS (entry point untuk BE).
+- script/ambil_data_kec.py           -> Skrip bantu untuk mengunduh & menggabungkan batas kecamatan Jatim (jalankan sekali jika file lokal belum ada).
+- script/eksport.py                  -> Skrip ekspor hasil ke format JSON/GeoJSON/HTML.
+- data/raw/bandara_jatim.json        -> Data referensi 12 bandara di Jawa Timur (tersedia di repo).
+- data/raw/jatim.geojson             -> Batas kabupaten/kota Jawa Timur (tersedia di repo).
+- data/raw/batas_kecamatan_jatim.geojson -> Batas kecamatan Jawa Timur (~90 MB, di-ignore di Git; wajib ada di lokal mesin runner BE/GIS).
 
-Output yang dihasilkan (otomatis masuk ke folder output/):
-- output/dampak_bandara.json            -> Data atribut & hasil analisis (untuk BE/FE UI)
-- output/dampak_bandara.geojson         -> Data spasial Point + atribut (untuk peta FE)
-- output/peta_dampak_bandara.html       -> Preview peta interaktif (OpenStreetMap + Folium)
+3. CARA BACKEND MEMANGGIL FUNGSI GIS (PYTHON)
+Import fungsi utama dari `script/analisis_dampak_bandara.py`:
 
+    from script.analisis_dampak_bandara import run_ash_impact_analysis
 
-2. CARA MENJALANKAN SKRIP
---------------------------------------------------------------------------------
-a. Install dependency Python:
-   pip install geopandas shapely folium
+    result = run_ash_impact_analysis(
+        ash_polygon_geojson=plume_geojson_dari_be,   # dict GeoJSON Polygon / MultiPolygon (EPSG:4326)
+        source_coord_lon_lat=[112.922, -8.108],      # opsional: [lon, lat] kawah/sumber erupsi
+    )
 
-b. Jalankan dari folder utama repository:
-   python script/analisis_dampak_bandara.py
+4. FORMAT INPUT DARI BE
+- `ash_polygon_geojson` (wajib): Dictionary GeoJSON bertipe `"Polygon"` atau `"MultiPolygon"` dalam koordinat derajat `[longitude, latitude]` (`EPSG:4326`).
+  Contoh:
+  {
+    "type": "Polygon",
+    "coordinates": [[[112.922, -8.108], [113.25, -7.85], [113.38, -7.95], [113.05, -8.22], [112.922, -8.108]]]
+  }
+- `source_coord_lon_lat` (opsional): List/tuple `[lon, lat]` titik pusat gunung/erupsi. Jika `None`, otomatis memakai centroid poligon abu.
+- `district_geojson_path` (opsional, default `"data/raw/batas_kecamatan_jatim.geojson"`): Set ke `None` jika hanya butuh analisis bandara tanpa kecamatan.
 
-c. Hasil akan otomatis tersimpan/tertimpa di folder output/.
+5. FORMAT OUTPUT (`result` dict) UNTUK BE & FE
+- `result["source_coord_lon_lat"]`       -> `[lon, lat]` sumber erupsi yang dipakai.
+- `result["ash_geometry_type"]`          -> `"Polygon"` atau `"MultiPolygon"`.
+- `result["ash_polygon_geojson"]`        -> GeoJSON geometri poligon abu yang sudah tervalidasi (`make_valid`).
+- `result["airports"]["records"]`        -> List of dict (12 bandara Jatim) siap kirim ke JSON API:
+    * `ident`, `iata_code`, `name`, `municipality`, `latitude`, `longitude`
+    * `in_ash_polygon` (bool)
+    * `distance_to_plume_km` (float)
+    * `distance_to_source_km` (float)
+    * `NAME_1`, `NAME_2`, `TYPE_2` (provinsi & kab/kota)
+- `result["airports"]["gdf"]`            -> GeoDataFrame bandara (jika butuh ekspor GeoJSON).
+- `result["districts"]["summary_records"]` -> List of dict kecamatan terdampak (urut rasio terdampak tertinggi):
+    * `kab_kota` (str)
+    * `kecamatan` (str)
+    * `jumlah_unit_poligon` (int)
+    * `luas_wilayah_km2` (float)
+    * `luas_terdampak_km2` (float)
+    * `rasio_terdampak_pct` (float, 0–100%)
+- `result["districts"]["raw_gdf"]`       -> GeoDataFrame poligon unit wilayah terdampak (untuk layer peta GeoJSON FE).
 
+6. FILE OUTPUT STATIS (JIKA DIBACA LANGSUNG OLEH FE/API)
+- output/dampak_bandara.json & output/dampak_bandara.geojson
+- output/kecamatan_terdampak.json & output/kecamatan_terdampak.geojson
+- output/peta_dampak_bandara.html
 
-3. PANDUAN UNTUK BACKEND (BE) - CARA PAKAI & STRUKTUR FUNGSI
---------------------------------------------------------------------------------
-Skrip dapat di-import sebagai modul atau dijalankan sebagai pipeline batch.
-Fungsi inti di dalam script/analisis_dampak_bandara.py:
-
-- load_airports(json_path)
-  Membaca JSON bandara dan mengubah field "longitude" (X) dan "latitude" (Y)
-  menjadi GeoDataFrame ber-CRS EPSG:4326.
-
-- load_boundaries(geojson_path)
-  Membaca file GeoJSON batas wilayah Jatim dan memastikan CRS EPSG:4326.
-
-- analyze_ash_plume_impact(airports_gdf, ash_polygon_geojson, source_coord_lon_lat)
-  Menghitung:
-  * in_ash_polygon (bool)      : True jika titik bandara berada di dalam atau
-                                 bersinggungan (contains/intersects) dengan poligon abu.
-  * distance_to_plume_km (float): Jarak terdekat titik bandara ke tepi poligon abu (km).
-                                 Bernilai 0.0 jika in_ash_polygon == True.
-  * distance_to_source_km (float): Jarak lurus bandara ke koordinat titik sumber (km).
-  Catatan CRS: Perhitungan jarak menggunakan proyeksi EPSG:32749 (UTM Zone 49S)
-  dalam satuan meter lalu dibagi 1000 agar akurat dalam kilometer.
-
-- attach_region(airports_gdf, boundaries_gdf)
-  Melakukan spatial join (gpd.sjoin) untuk menempelkan atribut wilayah dari
-  GeoJSON batas wilayah ke tiap titik bandara.
-
-- save_impact_results(impact_gdf, json_out_path, geojson_out_path)
-  Mengekspor hasil ke output/dampak_bandara.json dan output/dampak_bandara.geojson.
-
-
-4. PANDUAN UNTUK FRONTEND (FE) - CARA BACA OUTPUT & RENDER PETA
---------------------------------------------------------------------------------
-FE dapat memakai dua file output sesuai kebutuhan komponen:
-
-A. output/dampak_bandara.json (Untuk Tabel, Card Status, Filter, & Panel Info)
-   Format: Array of Objects (tanpa geometri).
-   Field utama yang perlu dibaca:
-   - "ident"                 : Kode ICAO/identitas bandara (contoh: "WARA", "WARR")
-   - "iata_code"             : Kode IATA bandara (contoh: "MLG", "SUB", atau null)
-   - "name"                  : Nama bandara (contoh: "Abdul Rachman Saleh Airport")
-   - "municipality"          : Kota/area bawaan data bandara
-   - "latitude" & "longitude": Koordinat titik bandara
-   - "in_ash_polygon"        : Boolean (true = terdampak/masuk poligon abu, false = aman/di luar)
-   - "distance_to_plume_km"  : Angka jarak ke poligon abu dalam km (0.0 jika terdampak)
-   - "distance_to_source_km" : Angka jarak ke titik sumber erupsi dalam km
-   - "NAME_1", "NAME_2", "TYPE_2" : Nama provinsi & kabupaten/kota hasil spatial join GeoJSON
-
-B. output/dampak_bandara.geojson (Untuk Layer Peta Interaktif / Leaflet / MapLibre)
-   Format: GeoJSON FeatureCollection (CRS EPSG:4326, koordinat [longitude, latitude]).
-   - Setiap bandara adalah satu Feature dengan "geometry.type": "Point".
-   - Semua field pada poin A tersimpan di dalam objek "properties".
-   - Rekomendasi styling marker di FE (mengacu pada preview peta_dampak_bandara.html):
-     * in_ash_polygon == true  -> Marker merah / status Waspada-Terdampak
-     * in_ash_polygon == false -> Marker biru / status Normal-Di Luar Poligon
-   - Gunakan basemap tanpa API key terkunci (misalnya OpenStreetMap) agar tidak
-     muncul watermark API key seperti pada CARTO.
-
-
-5. RENCANA PENGEMBANGAN BERIKUTNYA (NEXT STEPS)
---------------------------------------------------------------------------------
-1. Integrasi Data MAGMA Asli:
-   - Mengganti variabel dummy (sample_plume & source_coord_lon_lat) dengan input
-     dinamis dari endpoint publik MAGMA (misalnya geohazard/my-location untuk
-     cek status/remark gunung api di koordinat tertentu, atau data koordinat
-     gunung api aktif di Jatim + poligon/sektor sebaran abu).
-   - Catatan API MAGMA publik tanpa login:
-     * GET https://vsi.esdm.go.id/data/api/public/geohazard/my-location?lat=...&lng=...
-       (mengembalikan provinsi, kab_kota, volcano.namobj, volcano.remark, volcano_advisory).
-
-2. Penyederhanaan Schema Output:
-   - Memfilter kolom bawaan GeoJSON yang tidak terpakai (seperti ID_0, HASC_2, dll.)
-     agar payload JSON ke FE lebih ramping dan hanya menyisakan NAME_1, NAME_2, TYPE_2.
-
-3. Otomatisasi Pipeline / Endpoint API:
-   - Membungkus fungsi analyze_ash_plume_impact() ke endpoint REST API (FastAPI/Flask
-     atau service BE) agar FE bisa langsung memanggil data terbaru tanpa menjalankan
-     skrip CLI secara manual.
-================================================================================
+7. CATATAN SETUP DATA KECAMATAN DI SERVER / LAPTOP BE
+Karena `data/raw/batas_kecamatan_jatim.geojson` (~90 MB) tidak di-commit ke GitHub:
+- Opsi A: Salin file `batas_kecamatan_jatim.geojson` langsung ke folder `data/raw/` di mesin yang menjalankan BE/GIS.
+- Opsi B: Jalankan `python script/ambil_data_kec.py` satu kali pada mesin target untuk men-generate file tersebut secara lokal.
