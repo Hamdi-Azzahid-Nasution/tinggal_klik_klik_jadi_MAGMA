@@ -1,0 +1,248 @@
+[
+ {
+  "id": "p01",
+  "name": "Candipuro",
+  "kabupaten": "Lumajang",
+  "lat": -8.17,
+  "lng": 113.03
+ },
+ {
+  "id": "p02",
+  "name": "Pasirian",
+  "kabupaten": "Lumajang",
+  "lat": -8.22,
+  "lng": 113.08
+ },
+ {
+  "id": "p03",
+  "name": "Pronojiwo",
+  "kabupaten": "Lumajang",
+  "lat": -8.21,
+  "lng": 112.92
+ },
+ {
+  "id": "p04",
+  "name": "Tempursari",
+  "kabupaten": "Lumajang",
+  "lat": -8.25,
+  "lng": 112.96
+ },
+ {
+  "id": "p05",
+  "name": "Senduro",
+  "kabupaten": "Lumajang",
+  "lat": -8.08,
+  "lng": 113.12
+ },
+ {
+  "id": "p06",
+  "name": "Gucialit",
+  "kabupaten": "Lumajang",
+  "lat": -8.07,
+  "lng": 113.19
+ },
+ {
+  "id": "p07",
+  "name": "Lumajang",
+  "kabupaten": "Lumajang",
+  "lat": -8.133,
+  "lng": 113.222
+ },
+ {
+  "id": "p08",
+  "name": "Tempeh",
+  "kabupaten": "Lumajang",
+  "lat": -8.18,
+  "lng": 113.27
+ },
+ {
+  "id": "p09",
+  "name": "Klakah",
+  "kabupaten": "Lumajang",
+  "lat": -8.02,
+  "lng": 113.25
+ },
+ {
+  "id": "p10",
+  "name": "Tumpang",
+  "kabupaten": "Malang",
+  "lat": -8.0,
+  "lng": 112.76
+ },
+ {
+  "id": "p11",
+  "name": "Poncokusumo",
+  "kabupaten": "Malang",
+  "lat": -7.99,
+  "lng": 112.82
+ },
+ {
+  "id": "p12",
+  "name": "Ampelgading",
+  "kabupaten": "Malang",
+  "lat": -8.22,
+  "lng": 112.8
+ },
+ {
+  "id": "p13",
+  "name": "Dampit",
+  "kabupaten": "Malang",
+  "lat": -8.2,
+  "lng": 112.75
+ },
+ {
+  "id": "p14",
+  "name": "Tosari",
+  "kabupaten": "Pasuruan",
+  "lat": -7.94,
+  "lng": 112.9
+ },
+ {
+  "id": "p15",
+  "name": "Tutur",
+  "kabupaten": "Malang",
+  "lat": -7.95,
+  "lng": 112.76
+ },
+ {
+  "id": "p16",
+  "name": "Sukapura",
+  "kabupaten": "Probolinggo",
+  "lat": -7.95,
+  "lng": 113.17
+ },
+ {
+  "id": "p17",
+  "name": "Probolinggo",
+  "kabupaten": "Kota Probolinggo",
+  "lat": -7.75,
+  "lng": 113.215
+ },
+ {
+  "id": "p18",
+  "name": "Pasuruan",
+  "kabupaten": "Kota Pasuruan",
+  "lat": -7.645,
+  "lng": 112.907
+ },
+ {
+  "id": "p19",
+  "name": "Malang",
+  "kabupaten": "Kota Malang",
+  "lat": -7.98,
+  "lng": 112.63
+ },
+ {
+  "id": "p20",
+  "name": "Batu",
+  "kabupaten": "Batu",
+  "lat": -7.87,
+  "lng": 112.525
+ },
+ {
+  "id": "p21",
+  "name": "Ngancar",
+  "kabupaten": "Kediri",
+  "lat": -7.92,
+  "lng": 112.28
+ },
+ {
+  "id": "p22",
+  "name": "Kepung",
+  "kabupaten": "Kediri",
+  "lat": -7.85,
+  "lng": 112.25
+ },
+ {
+  "id": "p23",
+  "name": "Puncu",
+  "kabupaten": "Kediri",
+  "lat": -7.88,
+  "lng": 112.22,
+  "noAq": true
+ },
+ {
+  "id": "p24",
+  "name": "Ngantang",
+  "kabupaten": "Malang",
+  "lat": -7.83,
+  "lng": 112.33
+ },
+ {
+  "id": "p25",
+  "name": "Kediri",
+  "kabupaten": "Kota Kediri",
+  "lat": -7.82,
+  "lng": 112.01
+ },
+ {
+  "id": "p26",
+  "name": "Blitar",
+  "kabupaten": "Kota Blitar",
+  "lat": -8.098,
+  "lng": 112.165
+ },
+ {
+  "id": "p27",
+  "name": "Glenmore",
+  "kabupaten": "Banyuwangi",
+  "lat": -8.33,
+  "lng": 114.08
+ },
+ {
+  "id": "p28",
+  "name": "Kalibaru",
+  "kabupaten": "Banyuwangi",
+  "lat": -8.28,
+  "lng": 114.04
+ },
+ {
+  "id": "p29",
+  "name": "Licin",
+  "kabupaten": "Banyuwangi",
+  "lat": -8.2,
+  "lng": 114.29
+ },
+ {
+  "id": "p30",
+  "name": "Songgon",
+  "kabupaten": "Banyuwangi",
+  "lat": -8.3,
+  "lng": 114.2
+ },
+ {
+  "id": "p31",
+  "name": "Banyuwangi",
+  "kabupaten": "Banyuwangi",
+  "lat": -8.219,
+  "lng": 114.369
+ },
+ {
+  "id": "p32",
+  "name": "Sempol",
+  "kabupaten": "Bondowoso",
+  "lat": -8.0,
+  "lng": 114.15
+ },
+ {
+  "id": "p33",
+  "name": "Bondowoso",
+  "kabupaten": "Bondowoso",
+  "lat": -7.913,
+  "lng": 113.821
+ },
+ {
+  "id": "p34",
+  "name": "Silo",
+  "kabupaten": "Jember",
+  "lat": -8.2,
+  "lng": 113.85
+ },
+ {
+  "id": "p35",
+  "name": "Jember",
+  "kabupaten": "Jember",
+  "lat": -8.17,
+  "lng": 113.7
+ }
+]
