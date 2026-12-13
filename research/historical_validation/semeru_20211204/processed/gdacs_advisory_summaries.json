@@ -1,0 +1,92 @@
+[
+  {
+    "advisory_number": "2021/179",
+    "issued_utc": "2021-12-25 at 10:33 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash reported to flight level 140 (4200m) at 25 1020 UTC move southwest. Cvghm reported eruption to 300m above summit, volcanic ash unidentifiable on satellite imagery due to meteorological cloud obscuration. Height and movement based on himawari-8 imagery and 25 1020 UTC vona. Advisory will be updated if new information is received."
+  },
+  {
+    "advisory_number": "2021/178",
+    "issued_utc": "2021-12-24 at 19:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash reported to flight level 130 (3900m) at 24 1631 UTC move southwest. Airborne volcanic ash to the southwest of the summit is expected to have now dissipated. Webcam imagery indicates lava ow is ongoing and further pyroclastic ows are possible. Advisory terminated."
+  },
+  {
+    "advisory_number": "2021/177",
+    "issued_utc": "2021-12-24 at 17:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash reported to flight level 130 (3900m) at 24 1621 UTC move southwest. Cvghm reported eruption to 300m above summit, pyroclastic ow move southwest. Weak volcanic ash signal discernible on rgb satellite imagery move southwest. Height and movement based on himawari-8 imagery and 24 1631 UTC vona. Volcanic ash expected to have dissipated in 1-2."
+  },
+  {
+    "advisory_number": "2021/176",
+    "issued_utc": "2021-12-22 at 15:51 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Suspended volcanic ash to flight level 130 (3900m) move ssw observation at 22 1511 UTC. Pyroclastic ow reported by cvghm lifting volcanic ash to flight level 130 (3900m) volcanic ash not discernible on satellite img due to meteorological cloud. Model winds match reported movement. Volcanic ash is expected to dissipate 3 advisory will be reissued if new information is."
+  },
+  {
+    "advisory_number": "2021/175",
+    "issued_utc": "2021-12-12 at 06:14 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash last observation before a break in coverage at a manual station observation to flight level 140 (4200m) at 12 0300 UTC. Current satellite imagery indicates that ash from volcano semeru has now dissipated. No other data source indicates an ongoing or new eruption. Advisory terminated."
+  },
+  {
+    "advisory_number": "2021/174",
+    "issued_utc": "2021-12-12 at 00:45 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to 140, ext north at 12 0030 UTC. Volcanic ash slightly discernible on latest satellite imagery extending north of summit. Volcanic ash height and forecast based on himawari-8 imagery and model guidance. Volcanic ash plume is very diffused and is expected to dissipate the next 6."
+  },
+  {
+    "advisory_number": "2021/173",
+    "issued_utc": "2021-12-07 at 17:34 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash reported to flight level 140 (4200m) move north at 07 1701 UTC. Cvghm reported eruption to 0500m above summit. Volcanic ash unidentifiable on satellite img due to meteorological cloud. Height and winds based on cvghm 07 1714 UTC vona and model guidance. Advisory will be reissued if new information is received."
+  },
+  {
+    "advisory_number": "2021/172",
+    "issued_utc": "2021-12-06 at 20:14 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash reported to flight level 150 (4500m) move north at 06 1944 UTC. Cvghm reported eruption to 1000m above summit. Volcanic ash unidentifiable on satellite imagery due to meteorological cloud. Volcanic ash height and forecast based on himawari-8 06 1950 UTC satellite img, cvghm 06 1951 UTC vona, and model guidance. Advisory will be reissued if new information is received."
+  },
+  {
+    "advisory_number": "2021/171",
+    "issued_utc": "2021-12-06 at 02:39 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Activity observation by ground observer. Volcanic ash currently unidentifiable on latest satellite img due to meteorological cloud. Vona received at 06 0217 UTC indicated ash not visible but pyroclastic ow continues through the southwest direction of the crater. Advisory will be updates if new information is received."
+  },
+  {
+    "advisory_number": "2021/170",
+    "issued_utc": "2021-12-05 at 03:30 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) move sw, localised weak volcanic ash to flight level 150 (4500m). Current satellite imagery indicates that ash from semeru has now dissipated. No further reports of new of ongoing eruption. Advisory terminated."
+  },
+  {
+    "advisory_number": "2021/169",
+    "issued_utc": "2021-12-04 at 21:30 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) move sw, localised weak volcanic ash to flight level 150 (4500m) estimate volcanic ash dtg: 04 2100 UTC. Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) move sw, with weak volcanic ash emission to flight level 150 (4500m) possibly ongoing. Volcanic ash is expected to have dissipated in 6-12hrs. Height and movement based on himawari-8 imagery and model guidance. *vaa resissued to correct flight level 150 (4500m) observation polygon* next advisory: no later than 20211205/0330z=."
+  },
+  {
+    "advisory_number": "2021/168",
+    "issued_utc": "2021-12-04 at 18:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) move sw, volcanic ash to flight level 300 (9000m) move w estimate volcanic ash dtg: 04 1740 UTC. Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) detached from the volcano and moving southwest and w respectively. Localised volcanic ash emission to flight level 150 (4500m) expected. Volcanic ash is expected to dissipate volcanic ash height and movement based on himawari-8 imagery and model guidance. Next advisory: no later than 20211205/0000z=."
+  },
+  {
+    "advisory_number": "2021/167",
+    "issued_utc": "2021-12-04 at 15:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) move sw, volcanic ash to flight level 300 (9000m) move w estimate volcanic ash dtg: 04 1440 UTC. Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) detached from the volcano and moving southwest and w respectively. Localised volcanic ash emission to flight level 150 (4500m) expected. Volcanic ash height and movement based on himawari-8 imagery and model guidance. Next advisory: no later than 20211204/1800z=."
+  },
+  {
+    "advisory_number": "2021/166",
+    "issued_utc": "2021-12-04 at 12:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) move sw, volcanic ash to flight level 300 (9000m) move w. Volcanic ash to flight level 500 (15000m) and flight level 300 (9000m) detached from the volcano and moving southwest and w respectively. Localised volcanic ash emission to flight level 150 (4500m) expected. Volcanic ash height and movement based on himawari-8 imagery and model guidance. Next advisory: no later than 20211204/1500z=."
+  },
+  {
+    "advisory_number": "2021/165",
+    "issued_utc": "2021-12-04 at 10:50 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Volcanic ash to flight level 500 (15000m) move southwest and volcanic ash to 30o move w at 04 1040 UTC. High level volcanic ash now disconnected from volcano. Ongoing eruption to flight level 300 (9000m) move w and flight level 500 (15000m) move to southwest at approx 40knots. Volcanic ash forecast based on latest satellite img and model guidance."
+  },
+  {
+    "advisory_number": "2021/164",
+    "issued_utc": "2021-12-04 at 10:00 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Discrete eruption to flight level 500 (15000m) ext southwest at 04 0940 UTC. Volcanic ash observation on latest rgb and visibility satellite img moving southwest of summit. Ash seems to have detached from the summit and continues to drift southwest at approx 50knots. Infrared temperature of -85c obtained which correspond to flight level 500 (15000m) volcanic ash forecast based on latest satellite img and model guidance."
+  },
+  {
+    "advisory_number": "2021/163",
+    "issued_utc": "2021-12-04 at 09:48 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; Discrete eruption to flight level 500 (15000m) ext southwest at 04 0930 UTC. Volcanic ash observation on latest rgb and visibility satellite img moving southwest of summit. Ash seems to have detached from the summit and continues to move southwest. Infrared temperature of -85c obtained which correspond to flight level 500 (15000m) volcanic ash forecast based on latest satellite img and model guidance."
+  },
+  {
+    "advisory_number": "2021/162",
+    "issued_utc": "2021-12-04 at 09:25 UTC",
+    "summary_text": "Key information extracted from original VAA message : Aviation Colour Code : &nbsp; High level eruption to flight level 400 (12000m). High level eruption at mt semeru. More detailed advisory to follow as soon as possible."
+  }
+]

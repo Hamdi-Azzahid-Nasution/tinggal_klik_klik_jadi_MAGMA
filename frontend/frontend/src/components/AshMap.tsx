@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import type { Analysis, Airport, Horizon, LatLng, Volcano } from '../types';
 import type { BoundaryFC } from '../lib/geo';
 import { destination } from '../lib/geo';
+import { getCartoBasemapConfig } from '../lib/basemap';
 import { LEVEL_META } from '../lib/rules';
 
 export interface Layers { plume: boolean; volcanoes: boolean; airports: boolean; boundaries: boolean; wind: boolean; areas: boolean }
@@ -45,9 +46,10 @@ export default function AshMap({ analysis, volcano, volcanoes, airports, boundar
   }, [analysis]);
   const opacity: Record<Horizon, number> = { 1: 0.32, 2: 0.2, 3: 0.12 };
 
+  const basemap = getCartoBasemapConfig();
   return (
     <MapContainer center={[-7.9, 112.9]} zoom={8} style={{ height, width: '100%', background: '#E8EDF3' }} className="rounded-xl" scrollWheelZoom>
-      <TileLayer attribution='&copy; OpenStreetMap contributors &copy; CARTO' url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
+      <TileLayer attribution={basemap.attribution} url={basemap.url} />
       <Fit analysis={analysis} pin={pin?.pos} volcano={volcano} />
       {layers.boundaries && boundaries && (
         <GeoJSON data={boundaries as any} style={{ color: '#94A3B8', weight: 1, fillOpacity: 0.03 }} interactive={false} />

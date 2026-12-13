@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Card, PageTitle } from '../components/ui';
 import { DATA_SOURCE } from '../services';
+import { API_BASE_URL } from '../services/plumeImpactService';
 import { useApp } from '../context/AppContext';
+import { useScenario } from '../context/ScenarioContext';
 import { fmtWIB } from '../lib/format';
 
 const SOURCES = [
@@ -19,10 +22,130 @@ const OPEN = [
 
 export default function Sources() {
   const { lastUpdated } = useApp();
+  const { activeVolcano, matchingSimulationResult } = useScenario();
+  const [magmaStatus, setMagmaStatus] = useState<{ mode: string; auth_status: string; has_valid_token?: boolean } | null>(null);
+  const [backendReachable, setBackendReachable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/magma/status`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && typeof d.mode === 'string') {
+          setBackendReachable(true);
+          setMagmaStatus({
+            mode: d.mode,
+            auth_status: String(d.auth_status ?? ''),
+            has_valid_token: Boolean(d.has_valid_token),
+          });
+        } else {
+          setBackendReachable(false);
+        }
+      })
+      .catch(() => {
+        setBackendReachable(false);
+      });
+  }, []);
+
+  const volcanoSimSource = matchingSimulationResult?.plume.volcano.source_mode;
+  const magmaBadgeStatus = !backendReachable
+    ? 'UNAVAILABLE'
+    : volcanoSimSource === 'snapshot' || magmaStatus?.mode === 'snapshot'
+      ? 'OFFLINE SNAPSHOT'
+      : magmaStatus?.mode === 'live'
+        ? magmaStatus.auth_status === 'live_auth_failed'
+          ? 'UNAVAILABLE'
+          : 'LIVE AVAILABLE'
+        : 'MOCK MODE';
+
+  const weatherSource = matchingSimulationResult?.plume.weather_metadata.weather_source_mode;
+  const weatherBadgeStatus =
+    weatherSource === 'live'
+      ? 'LIVE AVAILABLE'
+      : weatherSource === 'mock'
+        ? 'MOCK MODE'
+        : backendReachable
+          ? 'NOT VERIFIED (RUN SIMULATION)'
+          : 'UNAVAILABLE';
+
+  const componentStatuses = [
+    {
+      n: 'MAGMA (PVMBG Open API v2)',
+      s: magmaBadgeStatus,
+      note:
+        magmaStatus?.mode === 'live'
+          ? `Mode live (${magmaStatus.auth_status})`
+          : magmaStatus?.mode === 'mock'
+            ? 'Backend berjalan pada MAGMA_MODE=mock'
+            : 'Backend tidak terjangkau',
+    },
+    {
+      n: 'Open-Meteo Weather API',
+      s: weatherBadgeStatus,
+      note:
+        weatherSource === 'live'
+          ? 'Data cuaca berasal dari Open-Meteo live'
+          : weatherSource === 'mock'
+            ? 'Backend memakai WEATHER_MODE=mock pada simulasi aktif'
+            : 'Status aktual cuaca ditentukan per eksekusi simulasi',
+    },
+    {
+      n: 'Open-Meteo Air Quality API',
+      s: 'NOT INTEGRATED IN SIMULATION',
+      note: 'Halaman frontend menggunakan estimasi demo; tidak dipakai sebagai input Plume Engine',
+    },
+    {
+      n: 'Dataset GIS Lokal (Bandara & Wilayah)',
+      s: backendReachable ? 'CONNECTED' : 'UNAVAILABLE',
+      note: 'data/raw/bandara_jatim.json, data/raw/jatim.geojson, data/raw/batas_kecamatan_jatim.geojson',
+    },
+    {
+      n: 'Plume Engine (Simple Advection)',
+      s: backendReachable ? 'CONNECTED' : 'UNAVAILABLE',
+      note: 'FastAPI POST /api/plume/ash-impact (piecewise_hourly_simple_advection)',
+    },
+  ];
+
   return (
     <>
       <PageTitle title="Data Sources & Disclaimer" sub={`Data Sources: ${DATA_SOURCE.label} · Last Updated ${fmtWIB(lastUpdated?.toISOString())}`} />
       <div className="space-y-4">
+        <Card title="Status Komponen & Sumber Data">
+          <div className="mb-3 text-xs text-slate-600">
+            Active Scenario: <b>{activeVolcano ? `${activeVolcano.name} (${activeVolcano.code})` : 'Belum dipilih'}</b>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs text-slate-500">
+                <tr>
+                  <th className="py-1 pr-3">Component / Source</th>
+                  <th className="pr-3">Status</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {componentStatuses.map((c) => (
+                  <tr key={c.n} className="border-t border-slate-100 align-top">
+                    <td className="py-2 pr-3 font-medium">{c.n}</td>
+                    <td className="pr-3">
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+                          c.s === 'LIVE AVAILABLE' || c.s === 'CONNECTED'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : c.s === 'UNAVAILABLE'
+                              ? 'bg-red-100 text-red-700'
+                              : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
+                        {c.s}
+                      </span>
+                    </td>
+                    <td className="text-slate-600">{c.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
         <Card title="Sources and status">
           <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="text-xs text-slate-500"><tr><th className="py-1 pr-3">Source</th><th className="pr-3">Status</th><th>Note</th></tr></thead>
             <tbody>{SOURCES.map((s) => <tr key={s.n} className="border-t border-slate-100 align-top"><td className="py-2 pr-3 font-medium">{s.n}</td><td className="pr-3"><span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">{s.s}</span></td><td className="text-slate-600">{s.note}</td></tr>)}</tbody></table></div>

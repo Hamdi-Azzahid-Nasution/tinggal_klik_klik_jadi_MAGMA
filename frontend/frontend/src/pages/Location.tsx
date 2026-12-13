@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LocateFixed, Search } from 'lucide-react';
-import { Card, PageTitle } from '../components/ui';
+import { Card, DataSourceBadge, PageTitle } from '../components/ui';
 import { AreaDetail } from '../components/panels';
 import { useApp } from '../context/AppContext';
+import { useScenario } from '../context/ScenarioContext';
 import { assessPlace } from '../lib/analysis';
 import { findRegion } from '../lib/geo';
 import { airQualityService } from '../services';
@@ -11,6 +12,7 @@ import type { AreaImpact, Place } from '../types';
 
 export default function Location() {
   const a = useApp();
+  const { activeVolcano, matchingSimulationResult } = useScenario();
   const [q, setQ] = useState('');
   const [result, setResult] = useState<AreaImpact | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -41,8 +43,22 @@ export default function Location() {
   return (
     <>
       <PageTitle title="Location Checker" sub="Check whether a location falls inside the estimated ash area." />
+      {activeVolcano && (
+        <Card className="mb-4" title="Gunung Aktif pada Skenario">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
+            <span>
+              <b>{activeVolcano.name} ({activeVolcano.code})</b>
+              {activeVolcano.latitude != null && activeVolcano.longitude != null
+                ? ` · ${activeVolcano.latitude.toFixed(3)}, ${activeVolcano.longitude.toFixed(3)}`
+                : ''}
+              {matchingSimulationResult ? ' · Simulasi backend tersedia' : ' · Simulasi backend belum dijalankan'}
+            </span>
+            <Link to="/simulation" className="font-medium underline">Buka Simulation Center</Link>
+          </div>
+        </Card>
+      )}
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Choose a location">
+        <Card title="Choose a location" action={<DataSourceBadge status="frontend_demo" />}>
           <button onClick={gps} disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#0B1220] px-4 text-sm font-medium text-white disabled:opacity-60">
             <LocateFixed size={16} />{busy ? 'Getting location…' : 'Use My Current Location'}
           </button>

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { BarChart3, FlaskConical, Info, LayoutDashboard, Map as MapIcon, Menu, MapPin, Mountain, Plane, RefreshCw, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useScenario } from '../context/ScenarioContext';
+import { DataSourceBadge } from './ui';
+import { resolveSimulationDataSourceStatus } from '../lib/dataSource';
 import { DATA_SOURCE } from '../services';
 import { fmtWIB } from '../lib/format';
 
@@ -19,6 +22,7 @@ const NAV = [
 export default function Layout() {
   const [open, setOpen] = useState(false);
   const { simulation, exitSimulation, lastUpdated, refresh, status } = useApp();
+  const { activeVolcano, matchingSimulationResult, dataMode } = useScenario();
   return (
     <div className="flex min-h-screen bg-[#F4F7FB] text-slate-800">
       {open && <div className="fixed inset-0 z-[1200] bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
@@ -43,9 +47,20 @@ export default function Layout() {
             <button className="rounded-lg p-2 hover:bg-slate-100 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold">Volcanic Ash Prediction System · East Java</div>
-              <div className="text-xs text-slate-500">Data Sources: {DATA_SOURCE.label} · Last Updated {fmtWIB(lastUpdated?.toISOString())}</div>
+              <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
+                <span>Data Sources: {DATA_SOURCE.label} · Last Updated {fmtWIB(lastUpdated?.toISOString())}</span>
+                <span className="font-medium text-slate-700" data-testid="active-scenario-indicator">
+                  · Active Scenario: {activeVolcano ? `${activeVolcano.name} (${activeVolcano.code})` : 'Belum dipilih'}
+                </span>
+              </div>
             </div>
-            <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-bold text-amber-800">DEMONSTRATION DATA</span>
+            {(() => {
+              const headerSourceMeta = resolveSimulationDataSourceStatus({
+                result: matchingSimulationResult,
+                dataMode,
+              });
+              return <DataSourceBadge meta={headerSourceMeta} />;
+            })()}
             <button onClick={refresh} className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm hover:bg-slate-50">
               <RefreshCw size={14} /> Refresh Data
             </button>

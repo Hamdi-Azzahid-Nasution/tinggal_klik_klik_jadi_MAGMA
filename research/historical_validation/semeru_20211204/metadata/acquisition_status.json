@@ -1,0 +1,23 @@
+{
+  "era5": {
+    "dataset_id": "reanalysis-era5-pressure-levels",
+    "status": "BLOCKED_CDS_CREDENTIALS_REQUIRED",
+    "reason": "cdsapi package not installed and ~/.cdsapirc not found",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels"
+  },
+  "vaac_gdacs": {
+    "status": "PARTIAL_SUMMARY_ACQUIRED",
+    "url": "https://gdacs.org/gts.aspx?eventid=1000035&eventtype=VO",
+    "notes": "GDACS page (140,661 bytes) downloaded; extracted 18 advisory summaries (2021/16x-17x). Raw GTS polygon blocks (<pre_gts>) are loaded dynamically via client JS."
+  },
+  "smithsonian_gvp": {
+    "status": "BLOCKED_HTTP_403",
+    "url": "https://volcano.si.edu/showreport.cfm?wvar=GVP.WVAR20211201-263300",
+    "notes": "Returned HTTP 403 on automated GET request."
+  },
+  "himawari_8": {
+    "status": "ACCESS_REQUIRES_ACCOUNT",
+    "url": "https://www.data.jma.go.jp/mscweb/en/product/library_data.html",
+    "notes": "JMA HSD Band 1-16 archive requires registration/account on JAXA Himawari Monitor, DIAS, CEReS Chiba, or NICT."
+  }
+}

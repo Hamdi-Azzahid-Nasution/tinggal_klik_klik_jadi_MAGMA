@@ -1,0 +1,11 @@
+{
+  "case_id": "semeru_20211204",
+  "volcano_name": "Semeru",
+  "smithsonian_id": 263300,
+  "vaac_position": "S0806 E11255",
+  "latitude": -8.1,
+  "longitude": 112.916667,
+  "summit_elevation_m_asl": 3676,
+  "event_date_utc": "2021-12-04",
+  "local_timezone": "Asia/Jakarta (WIB, UTC+7)"
+}

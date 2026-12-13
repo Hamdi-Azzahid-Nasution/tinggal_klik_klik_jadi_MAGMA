@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { compassLabel, LEVEL_META } from '../lib/rules';
+import { getDataSourceMeta, type DataSourceMeta, type DataSourceStatusKey } from '../lib/dataSource';
 import type { Horizon, Level } from '../types';
 import { useApp } from '../context/AppContext';
 
@@ -71,4 +72,22 @@ export function DemoTag({ mode }: { mode: 'demo' | 'simulation' }) {
   return mode === 'simulation'
     ? <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold text-purple-700">SIMULATION</span>
     : <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">DEMO</span>;
+}
+
+export function DataSourceBadge({
+  status,
+  meta,
+}: {
+  status?: DataSourceStatusKey;
+  meta?: DataSourceMeta;
+}) {
+  const resolved = meta ?? getDataSourceMeta(status ?? 'frontend_demo');
+  return (
+    <span
+      data-testid="data-source-badge"
+      className={`inline-flex items-center rounded px-2 py-0.5 text-[10px] font-bold tracking-wide ${resolved.badgeClass}`}
+    >
+      {resolved.label}
+    </span>
+  );
 }

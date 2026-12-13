@@ -1,0 +1,68 @@
+name: magma
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: magma-backend
+    restart: unless-stopped
+    env_file:
+      - path: ./deploy/backend.env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DEBUG: ${DEBUG:-false}
+      PORT: "8000"
+      MAGMA_MODE: ${MAGMA_MODE:-snapshot}
+      MAGMA_FALLBACK_MODE: ${MAGMA_FALLBACK_MODE:-none}
+      WEATHER_MODE: ${WEATHER_MODE:-mock}
+      AIR_QUALITY_MODE: ${AIR_QUALITY_MODE:-mock}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://127.0.0.1}
+    expose:
+      - "8000"
+    networks:
+      - magma-internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: ./frontend/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_CARTO_API_KEY: ${VITE_CARTO_API_KEY:-}
+    container_name: magma-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - magma-internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  magma-internal:
+    driver: bridge

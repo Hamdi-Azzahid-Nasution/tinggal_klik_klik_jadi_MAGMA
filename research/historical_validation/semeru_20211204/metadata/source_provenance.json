@@ -1,0 +1,46 @@
+[
+  {
+    "source_name": "ERA5 hourly data on pressure levels from 1940 to present",
+    "publisher": "Copernicus Climate Change Service (C3S) / ECMWF",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels",
+    "source_type": "reanalysis",
+    "crs": "EPSG:4326",
+    "spatial_resolution": "0.25 deg",
+    "temporal_resolution": "hourly",
+    "units": "u/v: m/s, geopotential: m^2/s^2",
+    "license_notes": "Requires Copernicus CDS account and Terms of Use acceptance"
+  },
+  {
+    "source_name": "GDACS VAA Archive (Darwin VAAC messages reproduction)",
+    "publisher": "GDACS (reproducing Darwin VAAC)",
+    "url": "https://gdacs.org/gts.aspx?eventid=1000035&eventtype=VO",
+    "source_type": "secondary_archive",
+    "crs": "EPSG:4326",
+    "spatial_resolution": "advisory_polygon",
+    "temporal_resolution": "irregular_advisory",
+    "units": "flight_level (FL)",
+    "license_notes": "Public archive; secondary reproduction of Darwin VAAC operational advisories"
+  },
+  {
+    "source_name": "Smithsonian GVP Weekly Report GVP.WVAR20211201-263300",
+    "publisher": "Smithsonian Institution Global Volcanism Program",
+    "url": "https://volcano.si.edu/showreport.cfm?wvar=GVP.WVAR20211201-263300",
+    "source_type": "official_volcano_report",
+    "crs": "WGS84",
+    "spatial_resolution": "point_report",
+    "temporal_resolution": "event_based",
+    "units": "km ASL, local time (WIB / UTC+7)",
+    "license_notes": "Automated HTTP GET returned 403"
+  },
+  {
+    "source_name": "JMA Himawari-8 HSD Band 1-16 Archive",
+    "publisher": "Japan Meteorological Agency (redistributed via JAXA/DIAS/CEReS/NICT)",
+    "url": "https://www.data.jma.go.jp/mscweb/en/product/library_data.html",
+    "source_type": "satellite_observation",
+    "crs": "geostationary",
+    "spatial_resolution": "0.5-2 km",
+    "temporal_resolution": "10 min full-disk",
+    "units": "radiance / brightness temperature",
+    "license_notes": "Requires user account registration"
+  }
+]

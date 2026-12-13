@@ -1,26 +1,102 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AshMap, { DEFAULT_LAYERS, type Layers } from '../components/AshMap';
-import { Card, HorizonToggle, NoAnalysis } from '../components/ui';
+import PlumeImpactMap, { type PlumeMapLayers } from '../components/PlumeImpactMap';
+import { Card, DataSourceBadge, HorizonToggle, NoAnalysis } from '../components/ui';
 import { LiveImpactPanel } from '../components/panels';
 import { useApp } from '../context/AppContext';
+import { useScenario } from '../context/ScenarioContext';
+import { resolveSimulationDataSourceStatus } from '../lib/dataSource';
 
 const LAYER_LABEL: Record<keyof Layers, string> = { plume: 'Dispersion polygon', volcanoes: 'Volcanoes', airports: 'Airports', boundaries: 'Administrative boundaries (regency/city)', wind: 'Wind arrows', areas: 'Affected areas' };
 
 export default function MapPage() {
   const a = useApp();
+  const { activeVolcano, matchingSimulationResult, dataMode } = useScenario();
+  const sourceMeta = resolveSimulationDataSourceStatus({ result: matchingSimulationResult, dataMode });
   const [layers, setLayers] = useState<Layers>(DEFAULT_LAYERS);
+  const [simHorizon, setSimHorizon] = useState<'all' | 1 | 2 | 3>('all');
+  const [simLayers, setSimLayers] = useState<PlumeMapLayers>({
+    positions: true,
+    trajectory: true,
+    corridor: true,
+    airports: true,
+  });
   const [q] = useSearchParams();
   const lat = parseFloat(q.get('lat') ?? ''), lng = parseFloat(q.get('lng') ?? '');
   const pin = isFinite(lat) && isFinite(lng) ? { pos: [lat, lng] as [number, number], label: q.get('label') ?? 'Selected location' } : null;
+
+  if (matchingSimulationResult) {
+    return (
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="inline-flex items-center gap-2 text-xl font-bold">
+            Ash Dispersion Map: {matchingSimulationResult.plume.volcano.name} ({matchingSimulationResult.plume.volcano.code})
+            <DataSourceBadge meta={sourceMeta} />
+          </h1>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {(['all', 1, 2, 3] as const).map((h) => (
+              <button
+                key={String(h)}
+                type="button"
+                onClick={() => setSimHorizon(h)}
+                className={`rounded-md border px-2.5 py-1 font-medium ${
+                  simHorizon === h
+                    ? 'border-[#0B1220] bg-[#0B1220] text-white'
+                    : 'border-slate-300 bg-white text-slate-700'
+                }`}
+              >
+                {h === 'all' ? 'Semua Horizon' : `+${h}h`}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-4 text-xs text-slate-700">
+          {(
+            [
+              ['positions', 'Projected positions'],
+              ['trajectory', 'Plume trajectory'],
+              ['corridor', 'Operational corridor'],
+              ['airports', 'Bandara'],
+            ] as const
+          ).map(([key, label]) => (
+            <label key={key} className="flex items-center gap-1.5">
+              <input
+                type="checkbox"
+                checked={simLayers[key]}
+                onChange={(e) => setSimLayers({ ...simLayers, [key]: e.target.checked })}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+
+        <PlumeImpactMap
+          result={matchingSimulationResult}
+          resultId={1}
+          selectedHorizon={simHorizon}
+          layers={simLayers}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-3 lg:grid-cols-[1fr_320px]">
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-xl font-bold">Ash Dispersion Map</h1>
+          <h1 className="inline-flex items-center gap-2 text-xl font-bold">Ash Dispersion Map <DataSourceBadge status="frontend_demo" /></h1>
           <HorizonToggle value={a.horizon} onChange={a.setHorizon} />
         </div>
+        {activeVolcano && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            <span>
+              Gunung aktif: <b>{activeVolcano.name} ({activeVolcano.code})</b> — simulasi backend belum dijalankan untuk gunung ini.
+            </span>
+            <Link to="/simulation" className="font-semibold underline">Jalankan di Simulation Center</Link>
+          </div>
+        )}
         <div className="h-[62vh] min-h-[360px] overflow-hidden rounded-xl border border-slate-200">
           <AshMap analysis={a.analysis} volcano={a.scenario?.volcano} volcanoes={a.volcanoes} airports={a.airports} boundaries={a.boundaries} horizon={a.horizon} layers={layers} pin={pin} onSelectVolcano={a.selectVolcano} />
         </div>

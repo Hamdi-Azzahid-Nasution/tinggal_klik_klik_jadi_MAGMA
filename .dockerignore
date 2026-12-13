@@ -1,0 +1,29 @@
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+*.log
+
+# Python / Backend local artifacts & secrets
+backend/.venv
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/__pycache__
+**/.pytest_cache
+*.pyc
+*.pyo
+
+# Frontend local artifacts & secrets
+frontend/frontend/node_modules
+frontend/frontend/dist
+frontend/frontend/.env
+frontend/frontend/.env.*
+!frontend/frontend/.env.example
+
+# Non-runtime / scratch / docs
+docs
+research
+magma_after_body.txt
+magma_after_headers.txt

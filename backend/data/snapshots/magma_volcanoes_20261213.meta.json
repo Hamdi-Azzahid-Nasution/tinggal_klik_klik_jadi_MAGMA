@@ -1,0 +1,10 @@
+{
+  "source": "MAGMA Open API v2",
+  "original_source_mode": "live",
+  "original_fetched_at": "2026-12-13T12:19:53.118920Z",
+  "record_count": 69,
+  "original_file": "magma_after_body.txt",
+  "original_file_sha256": "c5f49408cc3abe720f3661a961e48c19907f5556a09a821987919c44c59567e1",
+  "type": "historical_api_snapshot",
+  "status": "offline_reference"
+}
